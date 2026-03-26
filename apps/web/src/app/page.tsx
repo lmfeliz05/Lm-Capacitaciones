@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CourseCard } from "@/components/catalog/course-card";
-import { featuredCourses } from "@/lib/mock-courses";
+import { fetchPublicCoursesWithFallback } from "@/lib/courses-api";
 
 const pilares = [
   {
@@ -20,7 +20,9 @@ const pilares = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const courses = await fetchPublicCoursesWithFallback();
+
   return (
     <div className="py-8 md:py-10">
       <main className="lm-container space-y-10">
@@ -91,7 +93,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="grid gap-4 lg:grid-cols-3">
-            {featuredCourses.map((course) => (
+            {courses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}
           </div>

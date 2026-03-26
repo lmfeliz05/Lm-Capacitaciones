@@ -1,13 +1,13 @@
 ﻿# Ruta Completa + Checklist (LM Capacitaciones)
 
 ## Progreso global
-- Avance total estimado: **40%**
-- Tareas completadas: **25**
-- Tareas pendientes: **37**
-- Total de tareas controladas: **62**
+- Avance total estimado: **44%**
+- Tareas completadas: **32**
+- Tareas pendientes: **40**
+- Total de tareas controladas: **72**
 
-## Fase 0 - Fundacion tecnica (en curso)
-- Progreso de fase: **93%** (14/15)
+## Fase 0 - Fundacion tecnica (cerrada)
+- Progreso de fase: **100%** (15/15)
 - [x] Carpeta de proyecto creada en ruta oficial.
 - [x] Estructura base (`apps`, `infra`, `docs`, `ops`) creada.
 - [x] Repositorio Git inicializado.
@@ -22,7 +22,7 @@
 - [x] Docker Desktop instalado en la maquina local.
 - [x] Variables `.env` base creadas para local/dev.
 - [x] Contenedor PostgreSQL levantado y validado localmente.
-- [ ] Primer commit base del proyecto.
+- [x] Primer commit base del proyecto.
 
 ## Fase 0.5 - Maquetacion inicial (primer preview)
 - Progreso de fase: **92%** (11/12)
@@ -40,17 +40,17 @@
 - [ ] Ajustes visuales finales segun feedback de negocio.
 
 ## Fase 1 - Nucleo academico (MVP)
-- Progreso de fase: **0%** (0/12)
-- [ ] CRUD de cursos.
-- [ ] CRUD de modulos/secciones.
-- [ ] CRUD de capitulos/lecciones.
+- Progreso de fase: **50%** (6/12)
+- [x] CRUD de cursos.
+- [x] CRUD de modulos/secciones.
+- [x] CRUD de capitulos/lecciones.
 - [ ] Publicacion y despublicacion de cursos.
 - [ ] Carga de portada e informacion comercial del curso.
 - [ ] Guardado de borradores.
 - [ ] Control de orden por posicion en modulos y capitulos.
-- [ ] API para catalogo de cursos publicados.
-- [ ] Vista de detalle de curso (publica con datos reales).
-- [ ] Registro de instructor propietario del curso.
+- [x] API para catalogo de cursos publicados.
+- [x] Vista de detalle de curso (publica con datos reales).
+- [x] Registro de instructor propietario del curso.
 - [ ] Validaciones de negocio para estados del curso.
 - [ ] Pruebas unitarias basicas del modulo cursos.
 

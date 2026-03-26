@@ -57,3 +57,8 @@ npm run db:down
 - `/configuracion`: ajustes de cuenta
 
 Revisa `docs/01-manera-de-trabajo.md` para el flujo detallado, `docs/04-ruta-completa-checklist.md` para el avance real y `infra/sql/001_schema_mvp.sql` para el esquema inicial.
+
+## Estado actual
+- Fase 0 cerrada al 100%.
+- Fase 1 iniciada con CRUD de cursos/modulos/capitulos en API.
+- Referencia de endpoints: `docs/07-api-courses-v0.2.md`.

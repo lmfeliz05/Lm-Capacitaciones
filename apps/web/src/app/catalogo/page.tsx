@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { CourseCard } from "@/components/catalog/course-card";
-import { featuredCourses } from "@/lib/mock-courses";
+import { fetchPublicCoursesWithFallback } from "@/lib/courses-api";
 
 export const metadata: Metadata = {
   title: "Catalogo de cursos",
 };
 
-export default function CatalogoPage() {
+export default async function CatalogoPage() {
+  const courses = await fetchPublicCoursesWithFallback();
+
   return (
     <section className="py-8 md:py-10">
       <div className="lm-container">
@@ -22,7 +24,7 @@ export default function CatalogoPage() {
         </header>
 
         <div className="grid gap-4 lg:grid-cols-3">
-          {featuredCourses.map((course) => (
+          {courses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getCourseBySlug } from "@/lib/mock-courses";
+import { fetchPublicCourseDetailWithFallback } from "@/lib/courses-api";
 
 type CursoPageProps = {
   params: Promise<{
@@ -11,22 +11,30 @@ type CursoPageProps = {
 
 export async function generateMetadata({ params }: CursoPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const course = getCourseBySlug(slug);
+  const course = await fetchPublicCourseDetailWithFallback(slug);
 
   return {
-    title: course ? course.title : "Curso",
+    title: course?.title ?? "Curso",
   };
 }
 
 export default async function CursoPage({ params }: CursoPageProps) {
   const { slug } = await params;
-  const course = getCourseBySlug(slug);
+  const course = await fetchPublicCourseDetailWithFallback(slug);
 
   if (!course) {
     notFound();
   }
 
-  const totalLessons = course.modules.reduce((count, module) => count + module.lessons.length, 0);
+  const sections = course.sections ?? [];
+  const totalLessons = sections.reduce((count, section) => count + section.lessons.length, 0);
+  const totalSeconds = sections.reduce(
+    (acc, section) =>
+      acc +
+      section.lessons.reduce((lessonAcc, lesson) => lessonAcc + (lesson.durationSeconds ?? 0), 0),
+    0,
+  );
+  const hours = Math.max(1, Math.round(totalSeconds / 3600));
 
   return (
     <section className="py-8 md:py-10">
@@ -37,23 +45,23 @@ export default async function CursoPage({ params }: CursoPageProps) {
               {course.level}
             </span>
             <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]">
-              {course.durationHours}h totales
+              {hours}h totales
             </span>
           </div>
 
           <h1 className="mt-4 font-[var(--font-sora)] text-4xl">{course.title}</h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--ink-soft)]">{course.subtitle}</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--ink-soft)]">{course.description}</p>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--ink-soft)]">
-            <p>Instructor: {course.instructor}</p>
-            <p>
-              {course.students} estudiantes · {course.rating.toFixed(1)} / 5
-            </p>
+            <p>Instructor: {course.instructorName || "LM Capacitaciones"}</p>
+            <p>Curso con estructura por capitulos y materiales de apoyo.</p>
             <p>{totalLessons} lecciones</p>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button className="lm-btn lm-btn-primary px-5 py-3 text-sm">Comprar por ${course.priceUsd}</button>
+            <button className="lm-btn lm-btn-primary px-5 py-3 text-sm">
+              Comprar por ${(course.priceCents / 100).toFixed(0)}
+            </button>
             <Link href="/login" className="lm-btn lm-btn-secondary px-5 py-3 text-sm">
               Probar con cuenta demo
             </Link>
@@ -64,23 +72,25 @@ export default async function CursoPage({ params }: CursoPageProps) {
           <section className="lm-card p-6">
             <h2 className="font-[var(--font-sora)] text-2xl">Temario por capitulos</h2>
             <div className="mt-4 space-y-4">
-              {course.modules.map((module, moduleIndex) => (
-                <article key={module.id} className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
+              {sections.map((section, moduleIndex) => (
+                <article key={section.id} className="rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
                   <h3 className="font-semibold">
-                    Modulo {moduleIndex + 1}: {module.title}
+                    Modulo {moduleIndex + 1}: {section.title}
                   </h3>
                   <ul className="mt-3 space-y-2">
-                    {module.lessons.map((lesson, lessonIndex) => (
+                    {section.lessons.map((lesson, lessonIndex) => (
                       <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-sm">
                         <span>
                           {moduleIndex + 1}.{lessonIndex + 1} {lesson.title}
-                          {lesson.preview ? (
+                          {lesson.isPreview ? (
                             <span className="ml-2 rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--brand)]">
                               Preview
                             </span>
                           ) : null}
                         </span>
-                        <span className="font-semibold text-[var(--ink-soft)]">{lesson.duration}</span>
+                        <span className="font-semibold text-[var(--ink-soft)]">
+                          {formatDuration(lesson.durationSeconds)}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -114,4 +124,16 @@ export default async function CursoPage({ params }: CursoPageProps) {
       </div>
     </section>
   );
+}
+
+function formatDuration(seconds: number) {
+  const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+  const mm = Math.floor(safe / 60)
+    .toString()
+    .padStart(2, "0");
+  const ss = Math.floor(safe % 60)
+    .toString()
+    .padStart(2, "0");
+
+  return `${mm}:${ss}`;
 }
