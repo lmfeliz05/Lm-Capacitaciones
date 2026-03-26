@@ -1,0 +1,15 @@
+{
+  "name": "lm-capacitaciones",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run start:dev",
+    "build:web": "npm --prefix apps/web run build",
+    "build:api": "npm --prefix apps/api run build",
+    "test:api": "npm --prefix apps/api run test",
+    "db:up": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env up -d",
+    "db:down": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env down",
+    "db:logs": "docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env logs -f postgres"
+  }
+}
