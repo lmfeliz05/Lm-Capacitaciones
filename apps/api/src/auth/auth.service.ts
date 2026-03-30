@@ -30,8 +30,10 @@ export class AuthService {
   async register(dto: RegisterDto) {
     const role = dto.role ?? RoleName.ALUMNO;
 
-    if (!Object.values(RoleName).includes(role)) {
-      throw new BadRequestException('Invalid role.');
+    if (role !== RoleName.INSTRUCTOR && role !== RoleName.ALUMNO) {
+      throw new BadRequestException(
+        'Admin role cannot be assigned from public registration.',
+      );
     }
 
     const existingUser = await this.getUserByEmail(dto.email);

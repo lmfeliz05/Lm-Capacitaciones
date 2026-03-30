@@ -1,5 +1,7 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import * as express from 'express';
+import { join } from 'node:path';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -14,6 +16,10 @@ async function bootstrap() {
     }),
   );
   app.enableCors();
+  app.use(
+    '/media/videos',
+    express.static(join(process.cwd(), 'uploads', 'videos')),
+  );
 
   await app.listen(process.env.PORT ?? 3001);
 }

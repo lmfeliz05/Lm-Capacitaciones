@@ -60,5 +60,8 @@ Revisa `docs/01-manera-de-trabajo.md` para el flujo detallado, `docs/04-ruta-com
 
 ## Estado actual
 - Fase 0 cerrada al 100%.
-- Fase 1 iniciada con CRUD de cursos/modulos/capitulos en API.
-- Referencia de endpoints: `docs/07-api-courses-v0.2.md`.
+- Fase 1 cerrada al 100% (flujo de borrador/publicacion + orden + validaciones).
+- Fase 2 cerrada al 100% (video, recursos, reproductor, descarga segura, preview y E2E).
+- Fase 3 cerrada al 100% (inscripciones, progreso por leccion, reanudar video, dashboard real y certificado basico).
+- Fase 4 cerrada al 100%: admin (usuarios/categorias/moderacion) + pagos + historial + acceso post-compra + reportes.
+- Referencias de endpoints: `docs/07-api-courses-v0.2.md`, `docs/11-api-payments-v0.1.md`, `docs/12-api-reports-v0.1.md`.

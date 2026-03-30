@@ -24,26 +24,26 @@ export function LoginForm() {
       router.push("/dashboard");
       router.refresh();
     } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : "No se pudo iniciar sesion.");
+      setError(submitError instanceof Error ? submitError.message : "No se pudo iniciar sesión.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <form onSubmit={onSubmit} className="lm-card mx-auto w-full max-w-md p-7 md:p-8">
+    <form onSubmit={onSubmit} className="lm-card-elevated w-full p-7 md:p-8">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">Acceso</p>
-        <h1 className="mt-2 font-[var(--font-sora)] text-3xl">Bienvenido de vuelta</h1>
+        <p className="lm-kicker">Acceso</p>
+        <h1 className="mt-3 font-[var(--font-sora)] text-3xl">Bienvenido de vuelta</h1>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
-          Inicia sesion para continuar construyendo o tomando tus capacitaciones.
+          Inicia sesión para continuar construyendo o tomando tus capacitaciones.
         </p>
       </div>
 
       <div className="space-y-4">
         <div>
           <label htmlFor="email" className="lm-label">
-            Correo electronico
+            Correo electrónico
           </label>
           <input
             id="email"
@@ -58,13 +58,13 @@ export function LoginForm() {
         </div>
         <div>
           <label htmlFor="password" className="lm-label">
-            Contrasena
+            Contraseña
           </label>
           <input
             id="password"
             type="password"
             className="lm-input"
-            placeholder="Minimo 8 caracteres"
+            placeholder="Mínimo 8 caracteres"
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -89,7 +89,7 @@ export function LoginForm() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm">
         <Link href="/recuperar" className="font-semibold text-[var(--brand)] hover:underline">
-          Olvide mi contrasena
+          Olvidé mi contraseña
         </Link>
         <Link href="/registro" className="font-semibold text-[var(--ink-soft)] hover:text-[var(--brand)]">
           Crear cuenta

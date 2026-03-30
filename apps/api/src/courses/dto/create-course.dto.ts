@@ -5,6 +5,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Length,
   MaxLength,
@@ -27,6 +28,31 @@ export class CreateCourseDto {
   @IsOptional()
   @IsEnum(CourseLevel)
   level?: CourseLevel;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(220)
+  subtitle?: string;
+
+  @IsOptional()
+  @IsUrl({
+    require_tld: false,
+  })
+  @MaxLength(600)
+  coverImageUrl?: string;
+
+  @IsOptional()
+  @IsUrl({
+    require_tld: false,
+  })
+  @MaxLength(600)
+  promoVideoUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  @MinLength(3)
+  @MaxLength(80)
+  category?: string;
 
   @IsOptional()
   @IsInt()

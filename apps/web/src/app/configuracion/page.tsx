@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SettingsPanel } from "@/components/settings/settings-panel";
 
 export const metadata: Metadata = {
-  title: "Configuracion",
+  title: "Configuración",
 };
 
 export default function ConfiguracionPage() {

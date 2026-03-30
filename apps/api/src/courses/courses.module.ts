@@ -15,9 +15,15 @@ import { CoursesService } from './courses.service';
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET', 'lm_capacitaciones_dev_secret'),
+        secret: configService.get<string>(
+          'JWT_SECRET',
+          'lm_capacitaciones_dev_secret',
+        ),
         signOptions: {
-          expiresIn: configService.get<string>('JWT_EXPIRES_IN', '7d') as StringValue,
+          expiresIn: configService.get<string>(
+            'JWT_EXPIRES_IN',
+            '7d',
+          ) as StringValue,
         },
       }),
     }),

@@ -1,0 +1,90 @@
+@keyframes lm-fade-page {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lm-bg-shift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 0% 0%;
+  }
+  50% {
+    background-position: 8% 8%, 92% 12%, 0% 18%;
+  }
+  100% {
+    background-position: 0% 0%, 100% 0%, 0% 0%;
+  }
+}
+
+@keyframes lm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lm-glow-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(13, 124, 136, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(13, 124, 136, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 124, 136, 0);
+  }
+}
+
+@keyframes lm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.lm-animated-bg {
+  animation: lm-bg-shift 18s ease-in-out infinite;
+}
+
+.lm-reveal {
+  animation: lm-rise 0.45s ease-out both;
+}
+
+.lm-reveal-delay-1 {
+  animation-delay: 80ms;
+}
+
+.lm-reveal-delay-2 {
+  animation-delay: 140ms;
+}
+
+.lm-reveal-delay-3 {
+  animation-delay: 200ms;
+}
+
+.lm-pulse {
+  animation: lm-glow-pulse 2.2s infinite;
+}
+
+.lm-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.lm-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.6rem;
+  animation: lm-marquee 22s linear infinite;
+}

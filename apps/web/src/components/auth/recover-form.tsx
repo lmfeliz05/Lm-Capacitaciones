@@ -16,11 +16,11 @@ export function RecoverForm() {
     <form onSubmit={onSubmit} className="lm-card mx-auto w-full max-w-md p-7 md:p-8">
       <div className="mb-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand)]">
-          Recuperacion
+          Recuperación
         </p>
         <h1 className="mt-2 font-[var(--font-sora)] text-3xl">Recupera tu acceso</h1>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
-          Te enviaremos una guia para restablecer tu contrasena.
+          Te enviaremos una guía para restablecer tu contraseña.
         </p>
       </div>
 
@@ -43,7 +43,7 @@ export function RecoverForm() {
 
       {isSubmitted ? (
         <p className="mt-4 rounded-lg border border-[color:var(--success)]/30 bg-[color:var(--success)]/8 px-3 py-2 text-sm font-semibold text-[color:var(--success)]">
-          Solicitud registrada. Este modulo se integrara con email transaccional en el siguiente ciclo.
+          Solicitud registrada. Este módulo se integrará con email transaccional en el siguiente ciclo.
         </p>
       ) : null}
 

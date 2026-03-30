@@ -27,6 +27,15 @@
 - Inputs y labels estandar (`lm-input`, `lm-label`).
 - Botones primario/secundario (`lm-btn-primary`, `lm-btn-secondary`).
 
+## Interacciones UX (v0.2)
+- Header con tema oscuro premium y contraste alto.
+- Menus desplegables por `hover` (sin click) para:
+  - Explorar (mega menu por columnas).
+  - Mi aprendizaje.
+  - Favoritos / cesta / notificaciones.
+  - Perfil de usuario.
+- Variante mobile con accesos rapidos equivalentes.
+
 ## Paginas maquetadas en preview
 - Home: `/`
 - Login: `/login`
@@ -41,3 +50,4 @@
 - Mantener coherencia de tokens visuales en nuevas pantallas.
 - No introducir estilos aislados fuera de variables globales.
 - Cualquier ajuste de marca debe actualizar primero esta guia.
+- Evitar clonar interfaces de terceros: tomar patrones UX y reinterpretarlos con identidad LM.

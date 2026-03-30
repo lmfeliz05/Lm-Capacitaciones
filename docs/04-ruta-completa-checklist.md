@@ -1,9 +1,9 @@
 ﻿# Ruta Completa + Checklist (LM Capacitaciones)
 
 ## Progreso global
-- Avance total estimado: **44%**
-- Tareas completadas: **32**
-- Tareas pendientes: **40**
+- Avance total estimado: **86%**
+- Tareas completadas: **62**
+- Tareas pendientes: **10**
 - Total de tareas controladas: **72**
 
 ## Fase 0 - Fundacion tecnica (cerrada)
@@ -25,7 +25,7 @@
 - [x] Primer commit base del proyecto.
 
 ## Fase 0.5 - Maquetacion inicial (primer preview)
-- Progreso de fase: **92%** (11/12)
+- Progreso de fase: **100%** (12/12)
 - [x] Sistema visual base definido (color, tipografia, componentes).
 - [x] Navegacion principal global (header/footer).
 - [x] Home profesional de producto.
@@ -37,54 +37,54 @@
 - [x] Dashboard inicial con sesion y `auth/me`.
 - [x] Pantalla de configuracion inicial.
 - [x] Responsive base en desktop y mobile.
-- [ ] Ajustes visuales finales segun feedback de negocio.
+- [x] Ajustes visuales finales segun feedback de negocio.
 
 ## Fase 1 - Nucleo academico (MVP)
-- Progreso de fase: **50%** (6/12)
+- Progreso de fase: **100%** (12/12)
 - [x] CRUD de cursos.
 - [x] CRUD de modulos/secciones.
 - [x] CRUD de capitulos/lecciones.
-- [ ] Publicacion y despublicacion de cursos.
-- [ ] Carga de portada e informacion comercial del curso.
-- [ ] Guardado de borradores.
-- [ ] Control de orden por posicion en modulos y capitulos.
+- [x] Publicacion y despublicacion de cursos.
+- [x] Carga de portada e informacion comercial del curso.
+- [x] Guardado de borradores.
+- [x] Control de orden por posicion en modulos y capitulos.
 - [x] API para catalogo de cursos publicados.
 - [x] Vista de detalle de curso (publica con datos reales).
 - [x] Registro de instructor propietario del curso.
-- [ ] Validaciones de negocio para estados del curso.
-- [ ] Pruebas unitarias basicas del modulo cursos.
+- [x] Validaciones de negocio para estados del curso.
+- [x] Pruebas unitarias basicas del modulo cursos.
 
 ## Fase 2 - Video y recursos
-- Progreso de fase: **0%** (0/9)
-- [ ] Carga de video por capitulo.
-- [ ] Integracion con proveedor de almacenamiento de video.
-- [ ] Estado de procesamiento de video (processing/ready/failed).
-- [ ] Reproductor estable en frontend.
-- [ ] Subida de materiales (PDF, DOCX, PPT, ZIP).
-- [ ] Descarga segura de materiales por usuario inscrito.
-- [ ] Preview de lecciones gratuitas.
-- [ ] Registro de duracion real del video.
-- [ ] Pruebas end-to-end del flujo de reproduccion.
+- Progreso de fase: **100%** (9/9)
+- [x] Carga de video por capitulo.
+- [x] Integracion con proveedor de almacenamiento de video.
+- [x] Estado de procesamiento de video (processing/ready/failed).
+- [x] Reproductor estable en frontend.
+- [x] Subida de materiales (PDF, DOCX, PPT, ZIP).
+- [x] Descarga segura de materiales por usuario inscrito.
+- [x] Preview de lecciones gratuitas.
+- [x] Registro de duracion real del video.
+- [x] Pruebas end-to-end del flujo de reproduccion.
 
 ## Fase 3 - Experiencia del alumno
-- Progreso de fase: **0%** (0/6)
-- [ ] Inscripcion a cursos.
-- [ ] Marcado de leccion completada.
-- [ ] Barra de progreso por curso.
-- [ ] Reanudar video desde ultimo segundo.
-- [ ] Dashboard del alumno (cursos activos/finalizados).
-- [ ] Certificado basico de finalizacion.
+- Progreso de fase: **100%** (6/6)
+- [x] Inscripcion a cursos.
+- [x] Marcado de leccion completada.
+- [x] Barra de progreso por curso.
+- [x] Reanudar video desde ultimo segundo.
+- [x] Dashboard del alumno (cursos activos/finalizados).
+- [x] Certificado basico de finalizacion.
 
 ## Fase 4 - Administracion y monetizacion
-- Progreso de fase: **0%** (0/8)
-- [ ] Panel admin de usuarios.
-- [ ] Panel admin de categorias.
-- [ ] Moderacion de cursos.
-- [ ] Integracion de pagos.
-- [ ] Historial de ordenes/pagos.
-- [ ] Reglas de acceso post-compra.
-- [ ] Reporte de ventas por curso.
-- [ ] Reporte de avance de alumnos.
+- Progreso de fase: **100%** (8/8)
+- [x] Panel admin de usuarios.
+- [x] Panel admin de categorias.
+- [x] Moderacion de cursos.
+- [x] Integracion de pagos.
+- [x] Historial de ordenes/pagos.
+- [x] Reglas de acceso post-compra.
+- [x] Reporte de ventas por curso.
+- [x] Reporte de avance de alumnos.
 
 ## Fase 5 - Calidad, seguridad y lanzamiento
 - Progreso de fase: **0%** (0/10)

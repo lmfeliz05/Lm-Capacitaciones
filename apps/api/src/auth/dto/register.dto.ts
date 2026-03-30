@@ -2,6 +2,7 @@ import { Transform } from 'class-transformer';
 import {
   IsEmail,
   IsEnum,
+  IsIn,
   IsOptional,
   IsString,
   Matches,
@@ -27,5 +28,8 @@ export class RegisterDto {
 
   @IsOptional()
   @IsEnum(RoleName)
+  @IsIn([RoleName.INSTRUCTOR, RoleName.ALUMNO], {
+    message: 'Public registration only allows instructor or alumno roles.',
+  })
   role?: RoleName;
 }

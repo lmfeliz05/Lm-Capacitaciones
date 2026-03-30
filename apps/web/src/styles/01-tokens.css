@@ -1,0 +1,29 @@
+:root {
+  --background: #ebeff5;
+  --foreground: #122031;
+  --surface: #ffffff;
+  --surface-soft: #f5f8fc;
+  --surface-dark: #0f1829;
+  --brand: #0d7c88;
+  --brand-strong: #055e6f;
+  --brand-soft: #d7f4f7;
+  --accent: #d66f2a;
+  --accent-soft: #fde8dc;
+  --ink-soft: #576477;
+  --line: #d3dde8;
+  --success: #18714e;
+  --danger: #b54539;
+  --header-surface: #0b1424;
+  --header-surface-soft: #111f35;
+  --header-line: #2a3a57;
+  --header-ink-soft: #b5c3d8;
+  --header-pill-hover: #1a2c48;
+  --header-pill-active: #22395f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-sora);
+}

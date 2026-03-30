@@ -7,9 +7,9 @@ type CourseCardProps = {
 
 export function CourseCard({ course }: CourseCardProps) {
   return (
-    <article className="lm-card flex h-full flex-col p-5">
+    <article className="lm-card-elevated lm-course-card flex h-full flex-col p-5 transition hover:-translate-y-0.5">
       <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
-        <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 text-[var(--brand)]">
+        <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 text-[var(--brand-strong)]">
           {course.level}
         </span>
         <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[var(--accent)]">
@@ -23,13 +23,16 @@ export function CourseCard({ course }: CourseCardProps) {
       <div className="mt-4 space-y-1 text-sm text-[var(--ink-soft)]">
         <p>Instructor: {course.instructor}</p>
         <p>
-          {course.students} estudiantes · {course.rating.toFixed(1)} / 5
+          {course.students} estudiantes - {course.rating.toFixed(1)} / 5
         </p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {course.tags.map((tag) => (
-          <span key={tag} className="rounded-md border border-[var(--line)] px-2 py-1 text-xs font-semibold">
+          <span
+            key={tag}
+            className="rounded-md border border-[var(--line)] bg-white/85 px-2 py-1 text-xs font-semibold"
+          >
             {tag}
           </span>
         ))}
@@ -40,10 +43,7 @@ export function CourseCard({ course }: CourseCardProps) {
           ${course.priceUsd}
           <span className="ml-1 text-sm font-semibold text-[var(--ink-soft)]">USD</span>
         </p>
-        <Link
-          href={`/curso/${course.slug}`}
-          className="lm-btn lm-btn-primary px-4 py-2 text-sm"
-        >
+        <Link href={`/curso/${course.slug}`} className="lm-btn lm-btn-primary px-4 py-2 text-sm">
           Ver curso
         </Link>
       </div>

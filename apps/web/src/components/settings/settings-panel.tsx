@@ -13,7 +13,7 @@ export function SettingsPanel() {
   return (
     <div className="grid gap-4 lg:grid-cols-[1.2fr,0.8fr]">
       <form onSubmit={onSave} className="lm-card p-6">
-        <h1 className="font-[var(--font-sora)] text-3xl">Configuracion de cuenta</h1>
+        <h1 className="font-[var(--font-sora)] text-3xl">Configuración de cuenta</h1>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
           Ajusta datos del perfil y preferencias base de notificaciones.
         </p>
@@ -47,8 +47,8 @@ export function SettingsPanel() {
               Idioma principal
             </label>
             <select id="setting-lang" className="lm-input" defaultValue="es">
-              <option value="es">Espanol</option>
-              <option value="en">Ingles</option>
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
             </select>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function SettingsPanel() {
 
         {saved ? (
           <p className="mt-4 rounded-lg border border-[color:var(--success)]/30 bg-[color:var(--success)]/8 px-3 py-2 text-sm font-semibold text-[color:var(--success)]">
-            Configuracion actualizada en esta maqueta inicial.
+            Configuración actualizada en esta maqueta inicial.
           </p>
         ) : null}
       </form>
@@ -88,7 +88,7 @@ export function SettingsPanel() {
             Seguridad
           </p>
           <p className="mt-2 text-sm text-[var(--ink-soft)]">
-            Se activara 2FA y gestion de sesiones como parte del hardening del MVP.
+            Se activará 2FA y gestión de sesiones como parte del hardening del MVP.
           </p>
         </article>
       </aside>

@@ -8,6 +8,22 @@ export type PublicLesson = {
   position: number;
   durationSeconds: number;
   isPreview: boolean;
+  video?: {
+    id: string;
+    lessonId: string;
+    storageProvider: string;
+    playbackUrl: string;
+    sourceFilename: string;
+    status: string;
+  } | null;
+  resources?: Array<{
+    id: string;
+    lessonId: string;
+    title: string;
+    fileUrl: string;
+    fileType: string;
+    fileSizeBytes: number | null;
+  }>;
 };
 
 export type PublicSection = {
@@ -118,6 +134,8 @@ function mapMockCourseDetail(slug: string) {
         position: index + 1,
         durationSeconds: parseDuration(lesson.duration),
         isPreview: lesson.preview ?? false,
+        video: null,
+        resources: [],
       })),
     })),
   } satisfies PublicCourse;
@@ -134,7 +152,7 @@ function normalizeLevel(level: string): Course["level"] {
     case "intermediate":
       return "Intermedio";
     default:
-      return "Basico";
+      return "Básico";
   }
 }
 
